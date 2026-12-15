@@ -11,6 +11,7 @@ type Animal = {
   photo: { src: string; credit: string; license: string; licenseUrl: string; sourceUrl: string; caption: string };
 };
 const animalList = animals as unknown as Animal[];
+const assetPath = (src: string) => `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`;
 type Collected = Record<string, string>;
 const VISITED_KEY = "paper-paws-visited-v1";
 const COLLECTED_KEY = "paper-paws-collected-v1";
@@ -94,7 +95,7 @@ export default function App() {
           </div>
 
           <figure className="animal-hero-photo">
-            <img src={activeAnimal.photo.src} alt={activeAnimal.name} />
+            <img src={assetPath(activeAnimal.photo.src)} alt={activeAnimal.name} />
             <figcaption>
               <span>{activeAnimal.photo.caption}</span>
               <span className="photo-credit"><a href={activeAnimal.photo.sourceUrl} target="_blank" rel="noreferrer">Photo: {activeAnimal.photo.credit}, Wikimedia Commons</a>{" · "}
@@ -195,7 +196,7 @@ export default function App() {
 
         <section className="glimpse-section">
           <div className="glimpse-heading"><span className="hand-note">A little glimpse of the world inside</span><span className="glimpse-count">04 / 10</span></div>
-          <div className="glimpse-grid">{collage.map((animal, i) => <figure className={`glimpse-photo glimpse-photo-${i + 1}`} key={animal.number}><img src={animal.photo.src} alt={animal.name} loading="eager" /></figure>)}</div>
+          <div className="glimpse-grid">{collage.map((animal, i) => <figure className={`glimpse-photo glimpse-photo-${i + 1}`} key={animal.number}><img src={assetPath(animal.photo.src)} alt={animal.name} loading="eager" /></figure>)}</div>
           <p className="glimpse-caption">Four corners of the world. Six more are waiting.</p>
         </section>
 
@@ -205,7 +206,7 @@ export default function App() {
             const isVisited = visited.includes(animal.number);
             return <button type="button" className={`mystery-card ${isVisited ? "is-opened" : "is-sealed"}`} key={animal.number} onClick={() => openAnimal(i)} style={{ "--region-tone": REGION_TONES[i] } as CSSProperties}>
               <div className="card-topline"><span>PAGE {String(animal.number).padStart(2, "0")}</span><span>{animal.region}</span></div>
-              {isVisited ? <><div className="revealed-image"><img src={animal.photo.src} alt={animal.name} loading="lazy" /></div><div className="revealed-details"><strong>{animal.name}</strong><span>OPEN AGAIN ↗</span></div></> : <><div className="sealed-mark"><span>?</span></div><p className="card-clue">{animal.clue}</p><div className="sealed-footer"><span>SEALED PAGE</span><span>OPEN TO REVEAL ↗</span></div></>}
+              {isVisited ? <><div className="revealed-image"><img src={assetPath(animal.photo.src)} alt={animal.name} loading="lazy" /></div><div className="revealed-details"><strong>{animal.name}</strong><span>OPEN AGAIN ↗</span></div></> : <><div className="sealed-mark"><span>?</span></div><p className="card-clue">{animal.clue}</p><div className="sealed-footer"><span>SEALED PAGE</span><span>OPEN TO REVEAL ↗</span></div></>}
             </button>;
           })}</div>
         </section>

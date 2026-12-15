@@ -2,6 +2,8 @@
 
 Standalone React + Vite source for the Paper Paws wildlife passport website. No Higgsfield-only dependencies are required.
 
+Live site (GitHub Pages): https://danielchangroy-commits.github.io/paperpaws/
+
 ## Run locally
 
 Requirements: Node.js 20.19+ or 22.12+.
